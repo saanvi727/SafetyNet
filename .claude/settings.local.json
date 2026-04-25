@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m venv .venv)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/python -c ' *)",
+      "Bash(env)",
+      "WebFetch(domain:dol.ny.gov)",
+      "WebFetch(domain:otda.ny.gov)",
+      "WebFetch(domain:www.dol.gov)",
+      "Bash(.venv/bin/playwright install *)",
+      "Bash(.venv/bin/uvicorn main:app --reload --port 8000)",
+      "Bash(lsof -ti:8000)",
+      "Bash(xargs -r kill -9)",
+      "Bash(npm install *)",
+      "Bash(curl -s http://127.0.0.1:8000/api/health)",
+      "Bash(npm run *)",
+      "Bash(xargs kill *)",
+      "Bash(.venv/bin/uvicorn main:app --reload --reload-dir . --reload-exclude '.venv/*' --port 8000)"
+    ]
+  }
+}
