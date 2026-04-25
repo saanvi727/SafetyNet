@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NY State Department of Labor — Initial Claim for Unemployment Insurance (Demo Clone)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 820px; margin: 24px auto; padding: 0 24px; color: #222; }
+    .demo-banner { background: #fff3cd; border: 1px solid #ffeeba; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+    .demo-banner strong { color: #856404; }
+    h1 { color: #003366; border-bottom: 3px solid #003366; padding-bottom: 8px; }
+    h2 { color: #003366; margin-top: 32px; }
+    .row { margin: 12px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+    input[type=text], input[type=date], input[type=number], select, textarea {
+      width: 100%; padding: 8px; font-size: 14px; border: 1px solid #999; border-radius: 4px; box-sizing: border-box;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-row { margin-top: 32px; padding-top: 16px; border-top: 2px solid #ddd; }
+    .submit-btn { background: #003366; color: white; padding: 12px 32px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; }
+    .submit-btn:hover { background: #00264d; }
+    .field-help { font-size: 12px; color: #666; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>Demo Environment</strong> — In production, this step requires NY's ID.me identity verification.
+    This clone mirrors the post-login application layout so the agent can demonstrate the field-fill phase.
+    The Submit button below does not contact NY DOL.
+  </div>
+
+  <h1>New York State Department of Labor</h1>
+  <h2>Initial Claim for Unemployment Insurance</h2>
+
+  <form id="ny-ui-claim" onsubmit="event.preventDefault(); document.getElementById('demo-result').style.display='block';">
+    <h2>1. Personal information</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="first_name">First name</label>
+        <input id="first_name" name="first_name" type="text" />
+      </div>
+      <div class="row">
+        <label for="last_name">Last name</label>
+        <input id="last_name" name="last_name" type="text" />
+      </div>
+      <div class="row">
+        <label for="ssn">Social Security Number</label>
+        <input id="ssn" name="ssn" type="text" placeholder="(verified at login in production)" disabled />
+      </div>
+      <div class="row">
+        <label for="dob">Date of birth</label>
+        <input id="dob" name="dob" type="date" />
+      </div>
+    </div>
+
+    <h2>2. Most recent employer</h2>
+    <div class="row">
+      <label for="employer_name">Employer name</label>
+      <input id="employer_name" name="employer_name" type="text" />
+    </div>
+    <div class="row">
+      <label for="employer_address">Employer address</label>
+      <input id="employer_address" name="employer_address" type="text" />
+    </div>
+    <div class="two-col">
+      <div class="row">
+        <label for="employer_ein">Employer EIN (Federal ID)</label>
+        <input id="employer_ein" name="employer_ein" type="text" />
+      </div>
+      <div class="row">
+        <label for="last_day_worked">Last day worked</label>
+        <input id="last_day_worked" name="last_day_worked" type="date" />
+      </div>
+    </div>
+
+    <h2>3. Reason for separation</h2>
+    <div class="row">
+      <label for="separation_type">Why did your employment end?</label>
+      <select id="separation_type" name="separation_type">
+        <option value="">— Select —</option>
+        <option value="laid_off">Laid off / lack of work</option>
+        <option value="reduced_hours">Hours reduced</option>
+        <option value="fired">Discharged / fired</option>
+        <option value="quit_good_cause">Quit with good cause</option>
+        <option value="quit_no_cause">Quit without good cause</option>
+      </select>
+    </div>
+
+    <h2>4. Severance</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="severance_type">Severance type</label>
+        <select id="severance_type" name="severance_type">
+          <option value="">— Select —</option>
+          <option value="none">None</option>
+          <option value="lump_sum">Lump sum</option>
+          <option value="weekly_continuation">Weekly continuation</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="severance_amount">Severance amount ($)</label>
+        <input id="severance_amount" name="severance_amount" type="number" step="0.01" />
+      </div>
+    </div>
+    <div class="row">
+      <label for="severance_weeks">Severance weeks (if continuation)</label>
+      <input id="severance_weeks" name="severance_weeks" type="number" />
+    </div>
+
+    <h2>5. Wage history (last four completed quarters)</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="q1_wages">Quarter 1 wages ($)</label>
+        <input id="q1_wages" name="q1_wages" type="number" step="0.01" />
+      </div>
+      <div class="row">
+        <label for="q2_wages">Quarter 2 wages ($)</label>
+        <input id="q2_wages" name="q2_wages" type="number" step="0.01" />
+      </div>
+      <div class="row">
+        <label for="q3_wages">Quarter 3 wages ($)</label>
+        <input id="q3_wages" name="q3_wages" type="number" step="0.01" />
+      </div>
+      <div class="row">
+        <label for="q4_wages">Quarter 4 wages ($)</label>
+        <input id="q4_wages" name="q4_wages" type="number" step="0.01" />
+      </div>
+    </div>
+
+    <h2>6. Direct deposit</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="bank_routing">Routing number</label>
+        <input id="bank_routing" name="bank_routing" type="text" />
+        <div class="field-help">User-entered after agent handoff — agent never fills banking info.</div>
+      </div>
+      <div class="row">
+        <label for="bank_account">Account number</label>
+        <input id="bank_account" name="bank_account" type="text" />
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="submit-btn">Review and Submit</button>
+      <p style="font-size: 13px; color: #666; margin-top: 12px;">
+        We never submit on your behalf. Review every field above. When you click Submit, your claim
+        is filed with NY DOL. (In this demo, clicking Submit just shows a confirmation message.)
+      </p>
+    </div>
+
+    <div id="demo-result" style="display:none; margin-top: 16px; padding: 12px; background: #d4edda; border-radius: 4px;">
+      <strong>Demo confirmation.</strong> In production, this would file your claim with NY DOL.
+    </div>
+  </form>
+</body>
+</html>

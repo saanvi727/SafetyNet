@@ -1,0 +1,29 @@
+{
+  "program": "aca_medicaid",
+  "version": "2026-04-25",
+  "citation": {
+    "text": "NY State of Health — Medicaid (MAGI) and ACA Marketplace",
+    "url": "https://nystateofhealth.ny.gov/"
+  },
+  "calculation": {
+    "method": "aca_medicaid_magi",
+    "medicaid_magi_adult_pct_fpl": 138,
+    "aca_subsidy_min_pct_fpl": 100,
+    "aca_subsidy_max_pct_fpl": 400,
+    "special_enrollment_period_days": 60,
+    "income_projection_method": "ui_estimate_x_26_weeks_plus_other_income",
+    "citation": "ACA §1401, §1411; NY State of Health enrollment rules"
+  },
+  "fpl_monthly_100pct_by_household_size": {
+    "1": 1255, "2": 1703, "3": 2152, "4": 2600, "5": 3049, "6": 3497, "7": 3946, "8": 4394,
+    "additional_per_person": 449
+  },
+  "deadlines": [
+    {
+      "label": "Special Enrollment Period — 60 days from job loss to enroll in ACA or Medicaid",
+      "trigger": "job_loss_date",
+      "offset_days": 60,
+      "severity": "critical"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "program": "cobra",
+  "version": "2026-04-25",
+  "citation": {
+    "text": "Federal COBRA — 29 U.S.C. §1161 et seq.; DOL Employee Benefits Security Administration",
+    "url": "https://www.dol.gov/general/topic/health-plans/cobra"
+  },
+  "eligibility": {
+    "requires_qualifying_event": true,
+    "qualifying_events": ["laid_off", "fired", "reduced_hours"],
+    "requires_employer_size_min": 20,
+    "requires_employer_size_min_note": "Federal COBRA covers employers with 20+ employees. NY mini-COBRA covers smaller employers.",
+    "citation": "29 U.S.C. §1161"
+  },
+  "calculation": {
+    "method": "cobra_premium",
+    "premium_pct_of_group_rate_max": 1.02,
+    "max_duration_months": 18,
+    "max_duration_months_disability_extension": 29,
+    "citation": "29 U.S.C. §1162"
+  },
+  "deadlines": [
+    {
+      "label": "COBRA election deadline — 60 days from later of (loss-of-coverage, notice date)",
+      "trigger": "cobra_election_deadline",
+      "offset_days": 0,
+      "severity": "critical"
+    },
+    {
+      "label": "First COBRA premium due — 45 days from election",
+      "trigger": "cobra_first_payment_due",
+      "offset_days": 0,
+      "severity": "critical"
+    }
+  ]
+}

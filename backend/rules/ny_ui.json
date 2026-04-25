@@ -1,0 +1,49 @@
+{
+  "program": "ny_ui",
+  "version": "2026-04-25",
+  "citation": {
+    "text": "NY Labor Law Article 18; NYS DOL Unemployment Insurance",
+    "url": "https://dol.ny.gov/unemployment-insurance"
+  },
+  "monetary_eligibility": {
+    "high_quarter_min": 3400,
+    "high_quarter_min_citation": "NY Labor Law §527; NYS DOL minimum high-quarter earnings",
+    "ratio_threshold": 1.5,
+    "ratio_threshold_citation": "Total base period wages must be at least 1.5x the high quarter",
+    "high_quarter_cap": 11088,
+    "alternate_total_min_when_capped": 5544,
+    "fail_message_high_quarter": "Highest-paid quarter is below the $3,400 minimum.",
+    "fail_message_ratio": "Total base-period wages must be at least 1.5x your highest quarter (or $5,544 if your high quarter was over $11,088)."
+  },
+  "separation_eligibility": {
+    "eligible_separations": ["laid_off", "quit_good_cause", "reduced_hours"],
+    "review_separations": ["fired"],
+    "ineligible_separations": ["quit_no_cause"],
+    "citation": "NY Labor Law §593"
+  },
+  "calculation": {
+    "method": "ny_ui_wba",
+    "wba_divisor": 26,
+    "wba_min": 116,
+    "wba_max": 869,
+    "duration_weeks": 26,
+    "first_week_unpaid": true,
+    "as_of": "2025-10-13",
+    "citation": "NYS DOL Weekly Benefit Amount table"
+  },
+  "deadlines": [
+    {
+      "label": "File initial UI claim ASAP — benefits don't backdate",
+      "trigger": "job_loss_date",
+      "offset_days": 7,
+      "severity": "critical"
+    },
+    {
+      "label": "Appeal deadline (if denied)",
+      "trigger": "denial_date",
+      "offset_days": 30,
+      "severity": "critical",
+      "only_if": "already_received_denial"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "program": "ny_snap",
+  "version": "2026-04-25",
+  "citation": {
+    "text": "NY OTDA SNAP — Broad-Based Categorical Eligibility (BBCE)",
+    "url": "https://otda.ny.gov/programs/snap/"
+  },
+  "calculation": {
+    "method": "snap_bbce",
+    "gross_income_limit_pct_fpl": 200,
+    "net_income_limit_pct_fpl": 100,
+    "earned_income_deduction": 0.20,
+    "standard_deduction_by_household_size": {
+      "1": 209, "2": 209, "3": 209, "4": 223, "5": 261, "6": 299, "7": 299, "8": 299
+    },
+    "shelter_deduction_cap": 744,
+    "shelter_deduction_threshold_pct_of_net": 0.50,
+    "max_monthly_benefit_by_household_size": {
+      "1": 291, "2": 535, "3": 766, "4": 973, "5": 1155, "6": 1386, "7": 1532, "8": 1751
+    },
+    "asset_test_required": false,
+    "asset_test_note": "BBCE waives asset test for most NY households",
+    "as_of": "2025-10-01",
+    "citation": "NY OTDA SNAP eligibility tables"
+  },
+  "fpl_monthly_100pct_by_household_size": {
+    "1": 1255, "2": 1703, "3": 2152, "4": 2600, "5": 3049, "6": 3497, "7": 3946, "8": 4394,
+    "additional_per_person": 449
+  },
+  "deadlines": [
+    {
+      "label": "Apply for SNAP — expedited service possible within 7 days if income/assets very low",
+      "trigger": "today",
+      "offset_days": 14,
+      "severity": "important"
+    }
+  ]
+}

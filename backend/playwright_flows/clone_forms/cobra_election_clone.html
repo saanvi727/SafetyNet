@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>COBRA Election Form — Plan Administrator (Demo Clone)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 780px; margin: 24px auto; padding: 0 24px; color: #1f2937; }
+    .demo-banner { background: #fef3c7; border: 1px solid #fcd34d; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+    .demo-banner strong { color: #78350f; }
+    h1 { color: #1e3a8a; border-bottom: 3px solid #1e3a8a; padding-bottom: 8px; font-size: 22px; }
+    h2 { color: #1e3a8a; margin-top: 28px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .row { margin: 12px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px; color: #374151; }
+    input[type=text], input[type=date], select { width: 100%; padding: 8px; font-size: 14px; border: 1px solid #9ca3af; border-radius: 4px; box-sizing: border-box; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .radio-row { display: flex; gap: 24px; margin-top: 6px; }
+    .radio-row label { display: inline-flex; align-items: center; font-weight: 400; }
+    .radio-row input { margin-right: 6px; }
+    .signature-box { border: 1px solid #9ca3af; height: 60px; border-radius: 4px; background: #f9fafb; }
+    .submit-row { margin-top: 32px; padding-top: 16px; border-top: 2px solid #e5e7eb; }
+    .submit-btn { background: #1e3a8a; color: white; padding: 12px 32px; border: none; font-size: 15px; cursor: pointer; border-radius: 4px; font-weight: 600; }
+    .submit-btn:hover { background: #1e40af; }
+    .help { font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .mail-to { background: #f3f4f6; padding: 12px; border-radius: 4px; margin-top: 8px; font-family: monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>Demo Environment</strong> — In production, this election is mailed (or faxed) to your plan administrator;
+    there's no portal. This clone lets the agent demonstrate field-fill so you can review before printing.
+  </div>
+
+  <h1>COBRA Continuation Coverage Election Form</h1>
+
+  <form id="cobra-form" onsubmit="event.preventDefault(); document.getElementById('demo-result').style.display='block';">
+
+    <h2>1. Qualified Beneficiary</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="member_first">First name</label>
+        <input id="member_first" name="member_first" type="text" />
+      </div>
+      <div class="row">
+        <label for="member_last">Last name</label>
+        <input id="member_last" name="member_last" type="text" />
+      </div>
+    </div>
+    <div class="row">
+      <label for="member_address">Address</label>
+      <input id="member_address" name="member_address" type="text" />
+    </div>
+    <div class="two-col">
+      <div class="row">
+        <label for="member_dob">Date of birth</label>
+        <input id="member_dob" name="member_dob" type="date" />
+      </div>
+      <div class="row">
+        <label for="member_phone">Phone number</label>
+        <input id="member_phone" name="member_phone" type="text" />
+      </div>
+    </div>
+
+    <h2>2. Health Plan</h2>
+    <div class="row">
+      <label for="plan_name">Plan name (from your COBRA notice)</label>
+      <input id="plan_name" name="plan_name" type="text" />
+    </div>
+    <div class="two-col">
+      <div class="row">
+        <label for="member_id">Member ID</label>
+        <input id="member_id" name="member_id" type="text" />
+      </div>
+      <div class="row">
+        <label for="qualifying_date">Date of qualifying event (last day worked)</label>
+        <input id="qualifying_date" name="qualifying_date" type="date" />
+      </div>
+    </div>
+
+    <h2>3. Election</h2>
+    <div class="row">
+      <label>Do you elect COBRA continuation coverage?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="election" value="elect_coverage" />I elect to continue coverage</label>
+        <label><input type="radio" name="election" value="decline_coverage" />I decline coverage</label>
+      </div>
+    </div>
+    <div class="row">
+      <label for="coverage_tier">Coverage tier</label>
+      <select id="coverage_tier" name="coverage_tier">
+        <option value="">— Select —</option>
+        <option value="self">Self only</option>
+        <option value="self_spouse">Self + spouse</option>
+        <option value="self_children">Self + children</option>
+        <option value="family">Family</option>
+      </select>
+      <div class="help">If you decline, your coverage ends on your loss-of-coverage date and cannot be reinstated after the 60-day election window.</div>
+    </div>
+
+    <h2>4. Premium Payment</h2>
+    <div class="two-col">
+      <div class="row">
+        <label for="monthly_premium">Monthly premium ($)</label>
+        <input id="monthly_premium" name="monthly_premium" type="text" />
+      </div>
+      <div class="row">
+        <label for="first_payment_due">First payment due date</label>
+        <input id="first_payment_due" name="first_payment_due" type="date" />
+        <div class="help">Per federal COBRA, you have 45 days from election to make the first premium payment.</div>
+      </div>
+    </div>
+
+    <h2>5. Signature</h2>
+    <div class="row">
+      <label for="signed_name">Printed name</label>
+      <input id="signed_name" name="signed_name" type="text" />
+    </div>
+    <div class="row">
+      <label for="signed_date">Date signed</label>
+      <input id="signed_date" name="signed_date" type="date" />
+    </div>
+    <div class="row">
+      <label>Signature</label>
+      <div class="signature-box"></div>
+      <div class="help">Sign by hand after printing. Agent never signs forms.</div>
+    </div>
+
+    <h2>Mail completed form to</h2>
+    <div class="mail-to" id="mail_to">[Plan administrator name and address from your COBRA notice]</div>
+
+    <div class="submit-row">
+      <button type="submit" class="submit-btn">Mark as ready — print and mail</button>
+      <p style="font-size: 13px; color: #6b7280; margin-top: 12px;">
+        We never mail this on your behalf. After the agent fills these fields and you review them,
+        print this page, sign it, and mail it to your plan administrator. Postmark by your election deadline.
+      </p>
+    </div>
+
+    <div id="demo-result" style="display:none; margin-top: 16px; padding: 12px; background: #d1fae5; border-radius: 4px;">
+      <strong>Demo confirmation.</strong> Form is ready to print. In production, mail this to the plan administrator.
+    </div>
+  </form>
+</body>
+</html>
